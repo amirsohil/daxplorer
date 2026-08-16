@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DAXplorer — Power BI dependency &amp; impact map</title>
+    <meta
+      name="description"
+      content="Client-side Power BI / DAX dependency graph, usage analysis, and impact explorer. Nothing you load ever leaves your browser."
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="graph-canvas"></canvas>
+
+      <div class="topbar hidden" id="topbar">
+        <div class="wordmark">DAX<span class="dim">plorer</span></div>
+
+        <div class="search-box">
+          <input id="search-input" type="text" placeholder="Find a measure or column…" autocomplete="off" />
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="toggle-group" id="cluster-mode-toggle">
+          <button data-mode="dependency" class="active">Dependency</button>
+          <button data-mode="co-usage">Co-usage</button>
+        </div>
+
+        <button class="icon-btn" id="isolate-unused-btn">Isolate unused</button>
+        <button class="icon-btn primary" id="load-btn">Load PBIP folder</button>
+        <input type="file" id="folder-input" class="hidden-input" webkitdirectory multiple />
+      </div>
+
+      <div class="legend" id="legend"></div>
+
+      <aside class="panel" id="detail-panel">
+        <button class="panel-close" id="panel-close">✕</button>
+        <div id="panel-content"></div>
+      </aside>
+
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-card">
+          <div class="dropzone-title">DAXplorer</div>
+          <div class="dropzone-sub">
+            A dependency map of every measure and column in your semantic model — what's used, what's not, and what
+            breaks if you touch it. <span class="accent">Everything runs in your browser.</span> Nothing you load is
+            ever uploaded anywhere.
+          </div>
+          <div class="dropzone-actions">
+            <button class="icon-btn primary" id="dropzone-load-btn">Load a PBIP folder</button>
+            <button class="icon-btn" id="dropzone-sample-btn">View sample model</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
